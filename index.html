@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuzla izlazi — izlasci u Tuzli</title>
+  <meta name="description" content="Upoznaj Tuzlu: najbolji kafići, restorani, noćni izlasci i događaji u gradu, sa adresama, radnim vremenom, ocjenama, cijenama i mapom.">
+  <meta name="theme-color" content="#0d0e12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#pocetna" class="brand" aria-label="Tuzla izlazi — početna">
+        <span class="brand-mark">TZ</span>
+        <span class="brand-name">Tuzla <em>izlazi</em></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Kategorije"></nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    <!-- POČETNA -->
+    <div id="view-home" class="view">
+      <section class="hero">
+        <img class="hero-img" src="images/tuzla/panonsko-jezero.jpg" alt="Panonska jezera i centar Tuzle ljeti">
+        <div class="container hero-inner">
+          <p class="eyebrow">Vodič za izlaske · Tuzla, Bosna i Hercegovina</p>
+          <h1>Upoznaj Tuzlu.<br><span>Gdje na kafu, večeru i u provod?</span></h1>
+          <p class="lead">Kafići na Trgu slobode, ćevapi u staroj čaršiji, klubovi do jutra i zimske čarolije u centru grada. Sve na jednom mjestu, sa adresom, radnim vremenom, ocjenom, cijenama i mapom.</p>
+          <div class="tiles" id="tiles"></div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <h2>Upoznaj Tuzlu</h2>
+          <p>Grad soli, slanih jezera i studentskog duha, u kojem se izlazi svaki dan u sedmici.</p>
+        </div>
+        <div class="about-grid">
+          <article class="about-card">
+            <img src="images/tuzla/panonska-zima.jpg" alt="Zaleđeno Panonsko jezero pod snijegom" loading="lazy">
+            <div>
+              <h3>Panonska jezera</h3>
+              <p>Slana jezera u samom centru grada. Ljeti su kupalište puno ljudi, a zimi mirna šetnica s pogledom na brda oko Tuzle.</p>
+            </div>
+          </article>
+          <article class="about-card">
+            <img src="images/tuzla/trg-slobode.jpg" alt="Fontana na Trgu slobode ispred zgrade Salines" loading="lazy">
+            <div>
+              <h3>Trg slobode</h3>
+              <p>Glavni gradski trg sa fontanom i zgradom „Salines“. Okružen je terasama kafića, a tu se održavaju i najveće gradske manifestacije.</p>
+            </div>
+          </article>
+          <article class="about-card">
+            <img src="images/tuzla/trg-slobode-2024.jpg" alt="Stari grad u Tuzli sa džamijom i kafićima" loading="lazy">
+            <div>
+              <h3>Stari grad</h3>
+              <p>Kaldrma, stare džamije, ćevabdžinice i barovi jedan do drugog. Tuzla je univerzitetski grad, pa je čaršija živa svake večeri.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section container" id="home-events">
+        <div class="section-head row">
+          <div>
+            <h2>Uskoro u Tuzli</h2>
+            <p>Najbliži događaji u gradu.</p>
+          </div>
+          <a class="link-more" href="#dogadjaji">Svi događaji</a>
+        </div>
+        <div class="grid" id="home-events-grid"></div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <h2>Najbolje ocijenjeno</h2>
+          <p>Mjesto s najvišom ocjenom u svakoj kategoriji.</p>
+        </div>
+        <div class="grid" id="home-top-grid"></div>
+      </section>
+    </div>
+
+    <!-- KATEGORIJA -->
+    <div id="view-category" class="view" hidden>
+      <section class="cat-banner">
+        <div class="container">
+          <a href="#pocetna" class="back">Početna</a>
+          <div class="cat-title">
+            <span class="cat-icon" id="cat-icon"></span>
+            <div>
+              <h1 id="cat-heading"></h1>
+              <p id="cat-intro"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container listing">
+        <div class="toolbar">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input type="search" id="search" placeholder="Pretraži po nazivu, adresi ili vrsti…" autocomplete="off">
+          </label>
+          <div class="chips" id="chips" role="group" aria-label="Filter po vrsti"></div>
+          <label class="sort">
+            <span>Poredaj:</span>
+            <select id="sort"></select>
+          </label>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>Nema rezultata za ovu pretragu.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- DETALJI (modal) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" type="button" data-close aria-label="Zatvori">
+        <span data-icon="close"></span>
+      </button>
+      <div id="modal-content"></div>
+    </article>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#pocetna" class="brand"><span class="brand-mark">TZ</span><span class="brand-name">Tuzla <em>izlazi</em></span></a>
+        <p class="footer-note">Vodič kroz izlaske u Tuzli. Radno vrijeme, cijene, ocjene i datumi su informativni i mogu se promijeniti, pa ih prije dolaska provjerite kod samog objekta ili organizatora.</p>
+      </div>
+      <div class="footer-credits">
+        <h4>Fotografije</h4>
+        <p>Fotografije mjesta i događaja preuzete su sa javnih stranica objekata, organizatora i lokalnih portala, a izvor je naveden u detaljima svakog mjesta.</p>
+        <p>Fotografije grada: Wikimedia Commons. „Panonsko jezero“ i „Tuzla – Trg slobode“, autor Edinwiki (CC BY-SA 3.0). „Pannonian Lakes, Winter“, autor KalyEV. (CC BY-SA 4.0). „Trg Slobode on 9 Sep. 2024“, autor Apokar (CC BY-SA 4.0).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
