@@ -1,10 +1,4 @@
-/* ==========================================================
-   Tuzla izlazi — logika stranice
-   Rute (hash):  #pocetna              početna
-                 #<kategorija>         lista kartica
-                 #<kategorija>-<slug>  detalji (modal)
-   (obični nazivi bez "/", da rute rade i kad je stranica objavljena kao artifact)
-   ========================================================== */
+
 (() => {
   'use strict';
 
@@ -15,12 +9,11 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------- Ikone ----------
-     Originalni set ikona je u js/icons.js (window.TZ_ICONS), 24×24, linijski crtež. */
+  /*  Ikone  */
   const ICONS = window.TZ_ICONS || {};
   const icon = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
-  /* ---------- Pomoćne funkcije ---------- */
+  /* Pomoćne funkcije  */
   const PRICE_LABELS = ['', 'Povoljno', 'Umjereno', 'Malo skuplje', 'Skuplje'];
   const MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'avg', 'sep', 'okt', 'nov', 'dec'];
 
@@ -52,7 +45,7 @@
   const mapQueryOf = (item) => item.mapQuery || `${item.name}, ${item.address}`;
   const domainOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } };
 
-  /* ---------- Kartica ---------- */
+  /*  Kartica */
   function cardHTML(item, cat, { showCat = false } = {}) {
     const isEvent = cat === 'dogadjaji';
     const d = isEvent ? parseDate(item.dateStart) : null;
@@ -87,8 +80,7 @@
       </a>`;
   }
 
-  /* ---------- Navigacija i pločice ---------- */
-  // 3D ilustracija kategorije (generisano Codex imagegen alatom, images/ikone/).
+  /* Navigacija i pločice */
   const art = (cat, size) =>
     `<img src="images/ikone/${cat}.png" alt="" width="${size}" height="${size}" decoding="async">`;
 
@@ -118,7 +110,7 @@
     });
   }
 
-  /* ---------- Početna ---------- */
+  /* Početna */
   function renderHome() {
     const events = [...DATA.dogadjaji]
       .filter((e) => !isPast(e))
@@ -134,7 +126,7 @@
     $('#home-top-grid').innerHTML = top.join('');
   }
 
-  /* ---------- Kategorija ---------- */
+  /* Kategorija */
   const SORTS = {
     rating: { label: 'Najbolje ocijenjeno', fn: (a, b) => byRating(a, b) },
     name: { label: 'Naziv (A–Ž)', fn: (a, b) => a.name.localeCompare(b.name, 'bs') },
@@ -189,11 +181,9 @@
     $('#result-count').textContent = list.length === total ? `Prikazano: ${total}` : `Prikazano: ${list.length} od ${total}`;
   }
 
-  /* ---------- Detalji (modal) ---------- */
+
   let lastFocus = null;
 
-  // Kad je stranica ugrađena u drugu stranicu (npr. objavljena kao artifact), Google Maps
-  // iframe je blokiran, pa se umjesto ugrađene mape prikazuje kartica s dugmetom za mapu.
   const IN_FRAME = (() => { try { return window.self !== window.top; } catch { return true; } })();
 
   function detailHTML(item, cat) {
@@ -299,7 +289,7 @@
     if (restoreFocus && lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
   }
 
-  // Zatvaranje detalja zamjenjuje trenutni unos u historiji (bez gomilanja unosa).
+
   function goTo(hash) {
     try {
       history.replaceState(null, '', `#${hash}`);
@@ -310,7 +300,7 @@
   }
   const requestClose = () => goTo(state.cat || 'pocetna');
 
-  /* ---------- Ruter ---------- */
+
   function parseHash() {
     let h = location.hash.slice(1);
     try { h = decodeURIComponent(h); } catch { /* ostavi kako jeste */ }
@@ -359,7 +349,6 @@
     }
   }
 
-  /* ---------- Događaji ---------- */
   function bindEvents() {
     window.addEventListener('hashchange', route);
 
@@ -395,7 +384,7 @@
     }, true);
   }
 
-  /* ---------- Start ---------- */
+  
   document.querySelectorAll('[data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon); });
   renderNav();
   renderHome();
