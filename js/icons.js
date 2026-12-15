@@ -1,5 +1,4 @@
-/* Tuzla izlazi — originalni set UI ikona (24×24, linija 2px, duotone ispuna). Nacrtano pomoću Codex CLI.
-   Ikone kategorija su 3D ilustracije u images/ikone/ (Codex imagegen). */
+
 window.TZ_ICONS = {
   calendar: '<path d="M3 7q0-2 2-2h14q2 0 2 2v3H3Z" fill="currentColor" fill-opacity=".22" stroke="none"/><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18M12 12.5l1 2.2 2.5 1.1-2.5 1.1-1 2.1-1-2.1-2.5-1.1 2.5-1.1Z"/>',
   pin: '<path d="M12 22c-2-3-8-8.5-8-12a8 8 0 0 1 16 0c0 3.5-6 9-8 12Z" fill="currentColor" fill-opacity=".22"/><path d="m12 6 3.5 4-3.5 4-3.5-4Z"/>',
