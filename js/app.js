@@ -315,7 +315,7 @@
   function route() {
     const { cat, slug } = parseHash();
 
-    // Detalji otvoreni direktnim linkom ili sa početne: prikaži i listu ispod.
+
     if (!cat) {
       if (currentView !== 'home') {
         $('#view-home').hidden = false;
