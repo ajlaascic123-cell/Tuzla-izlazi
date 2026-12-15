@@ -1,10 +1,4 @@
-/* ==========================================================
-   Tuzla izlazi — podaci
-   Izvori ocjena: Google Maps (preuzeto preko javnih agregatora, novembar/decembar 2026).
-   Cijene su okvirne procjene u KM, osim gdje je navedeno drugačije.
-   prices: lista parova [stavka, cijena]
-   pos:    (opcionalno) object-position za fotografiju
-   ========================================================== */
+
 
 window.CATEGORIES = {
   kafici: {
@@ -26,7 +20,7 @@ window.CATEGORIES = {
 };
 
 window.PLACES = {
-  /* ---------------------------------------------------------- KAFIĆI */
+
   kafici: [
     {
       slug: 'caffe-bar-sloboda',
@@ -142,7 +136,7 @@ window.PLACES = {
     },
   ],
 
-  /* ---------------------------------------------------------- RESTORANI */
+
   restorani: [
     {
       slug: 'cevabdzinica-limenka',
@@ -258,7 +252,7 @@ window.PLACES = {
     },
   ],
 
-  /* ---------------------------------------------------------- NOĆNI IZLAZAK */
+
   nocni: [
     {
       slug: 'night-club-madeira',
@@ -377,10 +371,7 @@ window.PLACES = {
     },
   ],
 
-  /* ---------------------------------------------------------- DOGAĐAJI
-     dateStart/dateEnd: ISO datumi (za sortiranje i oznake „U toku“ / „Završeno“).
-     dateEstimated: termin još nije objavljen, datum je okviran prema ranijim godinama.
-     Ocjene kod događaja su ocjene lokacije (TripAdvisor). */
+
   dogadjaji: [
     {
       slug: 'zima-u-tuzli',
